@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@1&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  font-family: 'Bodoni Moda', serif;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url(bday.gif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* Tarjeta principal */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.card {
+  width: 320px;
+  height: 420px;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+  position: relative;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.outside, .inside {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  text-align: center;
+  padding: 1.2rem;
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.outside {
+  background-color: #fff3e6;
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+}
+
+.outside h1 {
+  font-size: 2rem;
+  color: salmon;
+  margin-bottom: 10px;
+}
+
+.cake {
+  width: 120px;
+  margin: 15px 0;
+}
+
+.mensaje {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #444;
+}
+
+.inside {
+  background-color: #fffbe0;
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.inside h2 {
+  font-size: 1.6rem;
+  color: darkred;
+  margin-bottom: 10px;
+}
+
+.inside p {
+  font-size: 1rem;
+  margin: 5px 0;
+  color: #222;
+}
+
+.inside .nota {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* Botoncitos */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.buttons button {
+  background: #ffcccc;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.buttons button:hover {
+  transform: scale(1.2);
+  background: #ff9999;
+}
+
+/* Tarjetitas */
+.extra-cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.frames {
+  width: 280px;
+  min-height: 100px;
+  box-shadow: 0 5px 10px rgba(255, 255, 255, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0.8rem;
+  border-radius: 15px;
+  background: #ffe6b3;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.frames img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+
+.frames p {
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* 📱 Responsividad */
+@media (max-width: 768px) {
+  .card {
+    width: 260px;
+    height: 360px;
+  }
+
+  .frames {
+    width: 220px;
+    min-height: 90px;
+  }
+
+  .frames img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .outside h1 {
+    font-size: 1.5rem;
+  }
+}
